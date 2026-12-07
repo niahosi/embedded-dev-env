@@ -1,0 +1,71 @@
+# 1. 基础规范与语言标准 (Base & Language)
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++17
+
+# 2. 缩进与排版全局规则 (Indentation & Global Spacing)
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+
+# 3. 大括号换行风格 (Brace Wrapping - Allman 风格)
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Always
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterEnum: true
+  AfterNamespace: true
+  AfterExternBlock: false
+  BeforeElse: true
+  BeforeCatch: true
+  BeforeWhile: false
+  BeforeLambdaBody: true
+  IndentBraces: false
+  SplitEmptyFunction: true
+  SplitEmptyRecord: true
+  SplitEmptyNamespace: true
+
+# 4. 单行简写防错限制 (Short Blocks & Statements - 嵌入式安全)
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+
+# 5. 函数参数与折行排版 (Function Arguments & Parameters)
+AlignAfterOpenBracket: Align
+AllowAllArgumentsOnNextLine: false
+BinPackArguments: false
+BinPackParameters: false
+
+# 6. 指针、引用与对齐行为 (Pointers, References & Alignments)
+PointerAlignment: Right
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+
+# 7. 宏与行尾注释排版 (Macros & Comments)
+AlignEscapedNewlines: Right
+AlignTrailingComments: true
+
+# 8. 头文件包含管理 (Include Directives - 保护 CubeMX 锚点)
+SortIncludes: Never
+IncludeBlocks: Preserve
+
+# 9. 命名空间与 C/C++ 作用域 (Namespaces & Extern Blocks)
+NamespaceIndentation: None
+IndentExternBlock: NoIndent
+CompactNamespaces: false
+FixNamespaceComments: true
+
+# 10. 面向对象与构造函数 (C++ OOP & Constructors)
+AccessModifierOffset: -4
+IndentAccessModifiers: false
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerIndentWidth: 4

@@ -1,0 +1,39 @@
+# 将本目录单独推送到 GitHub 仓库后，每次修改 dotfiles / Dockerfile 并 git push，
+# GitHub Actions 会自动构建最新镜像并推送到 ghcr.io，其他电脑直接 docker pull 即可同步。
+name: Build and Push Dev Image
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          # GitHub 云端节点位于海外，构建时切换回官方源速度更快
+          build-args: |
+            APT_MIRROR=archive.ubuntu.com
+            PIP_INDEX_URL=https://pypi.org/simple
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/embedded-dev:24.04
+            ghcr.io/${{ github.repository_owner }}/embedded-dev:latest

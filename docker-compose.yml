@@ -1,0 +1,20 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: embedded-dev:24.04
+    container_name: embedded-dev
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    # 将上一级目录（你的嵌入式工程根目录）挂载到容器内 /workspace
+    volumes:
+      - ..:/workspace
+      # 转发宿主机 SSH Agent，容器内可直接使用本机 SSH 密钥拉取/推送 GitHub，无需复制私钥
+      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
+      # Linux 宿主机透传 USB 调试器（ST-Link / J-Link / DAP-Link）；Windows/macOS 使用时注释掉下面两行
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+    environment:
+      - SSH_AUTH_SOCK=/ssh-agent

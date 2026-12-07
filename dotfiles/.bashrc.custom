@@ -1,0 +1,11 @@
+# 个人 Shell 自定义配置（会被自动 source 到容器内 ~/.bashrc）
+# 后续可在此追加常用别名、提示符或环境变量
+
+alias ll='ls -alF'
+alias la='ls -A'
+alias gs='git status'
+alias gd='git diff'
+alias gl='git log --oneline --graph -n 20'
+
+# 命令行提示符标识当前处于 Docker 容器内
+export PS1='\[\033[01;36m\][embedded-dev]\[\033[00m\] \[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '

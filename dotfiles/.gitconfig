@@ -1,0 +1,13 @@
+# 通用 Git 个人偏好（注意：不要在此存放密码或 Token）
+[core]
+    autocrlf = input
+    editor = vi
+[init]
+    defaultBranch = main
+[pull]
+    rebase = false
+[alias]
+    st = status
+    co = checkout
+    br = branch
+    lg = log --oneline --graph --decorate -n 20
